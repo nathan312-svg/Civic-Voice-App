@@ -1,26 +1,44 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+// src/App.tsx
+import React, { useState } from "react";
+import WelcomeScreen from "./WelcomeScreen";
+import LoginScreen from "./LoginScreen";
 
-function App() {
+type Screen = "welcome" | "login" | "home";
+
+const App: React.FC = () => {
+  const [screen, setScreen] = useState<Screen>("welcome");
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div>
+      {screen === "welcome" && (
+        <WelcomeScreen
+          onLogin={() => setScreen("login")}
+          onSignUp={() => setScreen("login")}
+        />
+      )}
+
+      {screen === "login" && (
+        <LoginScreen
+          onSubmit={() => setScreen("home")}
+        />
+      )}
+
+      {screen === "home" && (
+        <div
+          style={{
+            minHeight: "100vh",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "#021c34",
+            color: "white",
+          }}
         >
-          Learn React
-        </a>
-      </header>
+          <h1>Home Page Loaded Successfully 🎉</h1>
+        </div>
+      )}
     </div>
   );
-}
+};
 
 export default App;
